@@ -1,0 +1,207 @@
+/* Pulso único ao clicar */
+.pulse-once {
+    animation: pulse-once 0.18s cubic-bezier(.4,2,.6,1);
+}
+@keyframes pulse-once {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.13); }
+    100% { transform: scale(1); }
+}
+.pulse-once {
+    animation: pulse-once 0.18s cubic-bezier(.4,2,.6,1);
+}
+@keyframes pulse-once {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.13); }
+    100% { transform: scale(1); }
+}
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', cursive, sans-serif;
+    overflow: hidden;
+}
+
+.puzzle-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background: #1a0025;
+    overflow: hidden;
+}
+
+/* Ondas animadas em tons de rosa (futurista/romântico) */
+.puzzle-bg::before, .puzzle-bg::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    width: 100vw;
+    height: 60vh;
+    background: linear-gradient(120deg, #ffb6d5 0%, #e75480 100%);
+    opacity: 0.7;
+    border-radius: 50% 50% 0 0/60% 60% 0 0;
+    filter: blur(16px);
+    animation: onda1 8s ease-in-out infinite alternate;
+    top: 40vh;
+    z-index: 1;
+}
+.puzzle-bg::after {
+    background: linear-gradient(120deg, #fff6e6 0%, #ffb6d5 100%);
+    opacity: 0.5;
+    top: 55vh;
+    animation: onda2 10s ease-in-out infinite alternate;
+}
+@keyframes onda1 {
+    0% { transform: translateY(0) scaleX(1); }
+    100% { transform: translateY(-30px) scaleX(1.1); }
+}
+@keyframes onda2 {
+    0% { transform: translateY(0) scaleX(1.1); }
+    100% { transform: translateY(-40px) scaleX(1.05); }
+}
+
+.puzzle-container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.puzzle-step {
+    background: rgba(255,255,255,0.97);
+    border-radius: 28px;
+    box-shadow: 0 8px 48px #e7548099, 0 1.5px 0 #fff6e6;
+    padding: 38px 12px 30px 12px;
+    max-width: 98vw;
+    width: 350px;
+    text-align: center;
+    margin: 0 auto;
+    position: relative;
+    border: 2.5px solid #ffb6d5;
+    animation: fadePergunta 0.7s;
+}
+
+@keyframes fadePergunta {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.puzzle-opc {
+    display: block;
+    width: 100%;
+    margin: 16px 0;
+    padding: 18px 0;
+    background: linear-gradient(90deg, #e75480 40%, #ffb6d5 100%);
+    color: #fff;
+    border: none;
+    border-radius: 32px;
+    font-size: 1.18rem;
+    font-family: inherit;
+    font-weight: bold;
+    box-shadow: 0 2px 12px #e7548033;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+.puzzle-opc:focus, .puzzle-opc:hover {
+    background: linear-gradient(90deg, #ffb6d5 0%, #e75480 100%);
+    transform: scale(1.06);
+    box-shadow: 0 4px 24px #e7548055;
+}
+
+/* Presente pulsando */
+/* Presente 3D mais bonito */
+.presente-pulsando {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 18px auto;
+    position: relative;
+    animation: pulse 0.8s infinite alternate;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(.4,2,.6,1);
+    will-change: transform;
+    z-index: 3;
+}
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 #e7548033; }
+    100% { transform: scale(1.08); box-shadow: 0 0 24px 8px #e7548033; }
+}
+.presente-pulsando.aberto {
+    animation: none;
+}
+.presente-tampa {
+    position: absolute;
+    top: 0; left: 0;
+    width: 110px; height: 36px;
+    background: linear-gradient(90deg, #e75480 60%, #ffb6d5 100%);
+    border-radius: 12px 12px 18px 18px;
+    z-index: 2;
+    box-shadow: 0 4px 12px #e7548055;
+    border-bottom: 4px solid #fff6e6;
+}
+.presente-caixa {
+    position: absolute;
+    top: 30px; left: 0;
+    width: 110px; height: 80px;
+    background: linear-gradient(120deg, #ffb6d5 60%, #fff6e6 100%);
+    border-radius: 0 0 18px 18px;
+    z-index: 1;
+    box-shadow: 0 8px 24px #e7548033;
+    border-top: 4px solid #e75480;
+}
+.presente-laco {
+    position: absolute;
+    top: 10px; left: 44px;
+    width: 22px; height: 22px;
+    background: #fff6e6;
+    border-radius: 50%;
+    z-index: 3;
+    box-shadow: 0 0 0 6px #e75480, 0 0 0 12px #ffb6d5;
+    border: 2px solid #e75480;
+}
+.presente-pulsando.aberto {
+    animation: none;
+    filter: blur(1.5px) brightness(1.2);
+}
+#presenteMsg {
+    color: #e75480;
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+/* Explosão de corações */
+.puzzle-explosao {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+}
+.explosao-coracoes {
+    position: fixed;
+    left: 0; top: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+    overflow: visible;
+}
+.heart-explode {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background: url('https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2764.png') no-repeat center/contain;
+    opacity: 0.93;
+    animation: heartExplode 1.5s cubic-bezier(.4,2,.6,1) forwards;
+    filter: drop-shadow(0 0 8px #e75480cc);
+}
+@keyframes heartExplode {
+    0% { transform: scale(0.5) translateY(0); opacity: 1; }
+    60% { opacity: 1; }
+    100% { transform: scale(2.2) translateY(-320px) rotate(30deg); opacity: 0; }
+}

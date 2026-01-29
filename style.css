@@ -1,0 +1,222 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', cursive, sans-serif;
+    overflow-x: hidden;
+    position: relative;
+}
+
+.bg-anim {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at 20% 30%, #ffb6d5 0%, #ffe0ec 40%, transparent 80%),
+                radial-gradient(circle at 80% 70%, #ffb6d5 0%, #fff6e6 40%, transparent 80%),
+                linear-gradient(120deg, #ffe0ec 0%, #ffb6d5 100%);
+    animation: bgMove 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove {
+    0% {
+        background-position: 20% 30%, 80% 70%, 0 0;
+    }
+    100% {
+        background-position: 30% 40%, 70% 60%, 100% 100%;
+    }
+}
+
+.container {
+    text-align: center;
+    padding: 24px 8px 12px 8px;
+    z-index: 2;
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #e75480;
+    font-size: 2.1rem;
+    margin-bottom: 10px;
+    text-shadow: 1px 1px 8px #fff0f5;
+}
+
+p {
+    color: #b1456e;
+    font-size: 1.05rem;
+    margin-bottom: 22px;
+}
+
+.video-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+video {
+    border-radius: 18px;
+    box-shadow: 0 4px 24px #e7548055;
+    width: 100vw;
+    max-width: 420px;
+    height: 54vw;
+    max-height: 320px;
+    background: #fff0f5;
+}
+.btn-carrossel {
+    display: block;
+    margin: 18px auto 0 auto;
+    padding: 12px 22px;
+    background: linear-gradient(90deg, #e75480 40%, #ffb6d5 100%);
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    font-size: 1.1rem;
+    font-family: inherit;
+    font-weight: bold;
+    box-shadow: 0 2px 8px #e7548033;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    z-index: 3;
+}
+.btn-carrossel:hover {
+    background: linear-gradient(90deg, #ffb6d5 0%, #e75480 100%);
+    transform: scale(1.04);
+}
+
+.carrossel-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(255, 182, 213, 0.92);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.4s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.carrossel-content {
+    background: #fff6f9;
+    border-radius: 18px;
+    box-shadow: 0 4px 32px #e7548055;
+    padding: 18px 8px 12px 8px;
+    max-width: 96vw;
+    width: 340px;
+    text-align: center;
+    position: relative;
+}
+.carrossel-img {
+    width: 100%;
+    max-height: 320px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 12px #e7548033;
+}
+.carrossel-controles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 4px;
+}
+.carrossel-anterior, .carrossel-proximo, .carrossel-fechar {
+    background: #e75480;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 2px 8px #e7548033;
+}
+.carrossel-anterior:hover, .carrossel-proximo:hover, .carrossel-fechar:hover {
+    background: #ffb6d5;
+    color: #e75480;
+    transform: scale(1.08);
+}
+.carrossel-fechar {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+    font-size: 1.3rem;
+    background: #fff0f5;
+    color: #e75480;
+    border: 2px solid #e75480;
+    z-index: 2;
+}
+.carrossel-indice {
+    color: #e75480;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 1.3rem;
+    }
+    .container {
+        padding: 12px 2vw 8px 2vw;
+    }
+    video {
+        width: 98vw;
+        max-width: 98vw;
+        height: 54vw;
+        max-height: 220px;
+    }
+    .carrossel-content {
+        width: 96vw;
+        max-width: 96vw;
+        padding: 8px 2vw 8px 2vw;
+    }
+    .carrossel-img {
+        max-height: 180px;
+    }
+}
+
+.hearts, .flowers {
+    position: fixed;
+    pointer-events: none;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    z-index: 1;
+}
+
+.heart {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    background: url('https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/2764.png') no-repeat center/contain;
+    opacity: 0.8;
+    animation: floatHeart 6s linear infinite;
+}
+
+@keyframes floatHeart {
+    0% { transform: translateY(100vh) scale(0.7) rotate(-10deg); opacity: 0.7; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.1) rotate(10deg); opacity: 0; }
+}
+
+.flower {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    background: url('https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f338.png') no-repeat center/contain;
+    opacity: 0.7;
+    animation: floatFlower 8s linear infinite;
+}
+
+@keyframes floatFlower {
+    0% { transform: translateY(100vh) scale(0.7) rotate(0deg); opacity: 0.7; }
+    80% { opacity: 1; }
+    100% { transform: translateY(-10vh) scale(1.1) rotate(360deg); opacity: 0; }
+}

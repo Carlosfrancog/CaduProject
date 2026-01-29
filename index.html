@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversário, meu amor! 💖</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Feliz 19 anos, meu amor❤💌❤💌! 🎉</h1>
+        <p>Hoje, 30/01/2026, celebramos o DIA INTERNACIONAL DA LAIS. Te amo! 💕</p>
+        <div class="video-wrapper">
+            <video controls poster="capa.jpg">
+                <source src="video.mp4" type="video/mp4">
+                Seu navegador não suporta vídeo.
+            </video>
+        </div>
+        <!-- O botão do carrossel será inserido via JS -->
+    </div>
+    <div class="hearts"></div>
+    <div class="flowers"></div>
+    <div class="bg-anim"></div>
+        <script>
+            if (!sessionStorage.getItem('puzzleDone')) {
+                window.location.href = 'puzzle.html';
+            }
+        </script>
+        <script src="script.js"></script>
+        <script src="carrossel.js"></script>
+</body>
+</html>
