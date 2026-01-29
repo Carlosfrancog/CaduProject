@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surpresa para Lais 💖</title>
+    <link rel="stylesheet" href="puzzle.css">
+</head>
+<body>
+    <div class="puzzle-bg"></div>
+    <div class="puzzle-container">
+        <div class="puzzle-step puzzle-pergunta" id="pergunta1">
+            <h2>Qual o melhor dia do ano?</h2>
+            <button class="puzzle-opc">Aniversario da DIVA MASTER! (Lais)</button>
+            <button class="puzzle-opc">Dia do nascimento da mulher mais linda do mundo (Lais)</button>
+            <button class="puzzle-opc">Dia do nascimento da Maravilhosa Lais!!</button>
+        </div>
+        <div class="puzzle-step puzzle-presente" id="presenteStep" style="display:none">
+            <div class="presente-pulsando" id="presente">
+                <div class="presente-tampa"></div>
+                <div class="presente-caixa"></div>
+                <div class="presente-laco"></div>
+            </div>
+            <p id="presenteMsg">Clique para abrir (19x)</p>
+        </div>
+        <div class="puzzle-step puzzle-explosao" id="explosaoStep" style="display:none">
+            <div class="explosao-coracoes" id="explosao"></div>
+        </div>
+    </div>
+    <script src="puzzle.js"></script>
+</body>
+</html>
